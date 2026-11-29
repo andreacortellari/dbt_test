@@ -9,9 +9,9 @@ seeds:
 
       - name: email
         description: This is an employee's email
+
       - name: customer_id
         description: "{{ doc('customer_id') }}"
         tests:
           - unique
           - not_null
-          

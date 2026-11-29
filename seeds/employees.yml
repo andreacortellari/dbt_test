@@ -1,4 +1,5 @@
 version: 2
+
 seeds:
   - name: employees
     description: A customer_id to employee_id mapping.

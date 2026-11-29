@@ -10,6 +10,9 @@ models:
         tests:
           - not_null
 
+      - name: order_date
+        description: The date when an order was placed
+
       - name: customer_id
         description: "{{ doc('customer_id') }}"
         tests:

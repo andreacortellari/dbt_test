@@ -10,7 +10,7 @@ models:
         tests:
           - not_null
           - unique
-
+          
       - name: first_name
         quote: true
         description: "{{ doc('first_name') }}"

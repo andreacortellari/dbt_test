@@ -10,6 +10,10 @@ with
         GROUP BY 1
     ),
 
+    employees AS (
+        SELECT * FROM {{ ref('employees') }}
+    ),
+
     customer_orders as (
 
         select
@@ -34,11 +38,13 @@ with
             customer_orders.first_order_date,
             customer_orders.most_recent_order_date,
             coalesce(customer_orders.number_of_orders, 0) as number_of_orders,
-            fct_orders.lifetime_value
+            fct_orders.lifetime_value,
+            employee_id
 
         from customers
         left join customer_orders using (customer_id)
         left join fct_orders using (customer_id)
+        left join employees using (customer_id)
     )
 
 select *

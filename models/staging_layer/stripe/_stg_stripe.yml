@@ -9,18 +9,17 @@ models:
         quote: true
         description: The unique identifier for a Stripe payment
         config:
-          meta:
-            data-test:
-              - unique
-              - not_null
+        data_tests:
+          - unique
+          - not_null
 
       - name: order_id
         quote: true
         description: "{{ doc('order_id') }}"
         config:
-          meta:
-            data-test:
-              - not_null
+        data_tests:
+          - unique
+          - not_null
 
       - name: payment_method
         quote: true

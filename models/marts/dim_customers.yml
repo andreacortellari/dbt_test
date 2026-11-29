@@ -40,3 +40,7 @@ models:
       - name: lifetime_value
         quote: true
         description: This is the lifetime value of a customer, defined as the total of all their succesfull payments, expressed in dollars
+
+      - name: employee_id
+        quote: true
+        description: "{{ doc('employee_id') }}"

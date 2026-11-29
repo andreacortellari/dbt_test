@@ -37,7 +37,7 @@ models:
 
       - name: order_date
         quote: true
-        description: This is the data when an order was placed
+        description: This is the date when an order was placed
 
       - name: status
         quote: true

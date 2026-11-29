@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fct_orders
-    description: This table contains the main details of our fictional customers and insights about their purchasing history
+    description: This table contains details about each order and the total amount of its successful payments
 
     columns:
       - name: order_id

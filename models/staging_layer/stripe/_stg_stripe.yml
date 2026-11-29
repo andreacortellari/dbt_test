@@ -27,7 +27,7 @@ models:
 
       - name: payment_status
         quote: true
-        description: Whether the payment succeded
+        description: Whether the payment succeeded
         data_tests:
           - accepted_values:
               arguments:

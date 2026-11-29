@@ -34,9 +34,8 @@ SELECT
     payment_amount
 FROM final
 {% if is_incremental() %}
-WHERE
-    order_date > (
-        SELECT DATE_SUB(MAX(order_date), INTERVAL 1 DAY)
-        FROM {{ this }}
+    WHERE final.order_date > (
+        SELECT DATE_SUB(MAX(existing_orders.order_date), INTERVAL 1 DAY)
+        FROM {{ this }} AS existing_orders
     )
 {% endif %}

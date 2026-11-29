@@ -1,4 +1,4 @@
-select customer_id
-from {{ ref('_stg_negozio__customers') }}
-group by customer_id
-having COUNT(*) > 1
+SELECT customer_id
+FROM {{ ref('_stg_negozio__customers') }}
+GROUP BY customer_id
+HAVING COUNT(*) > 1

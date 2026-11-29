@@ -4,8 +4,12 @@ seeds:
     description: A customer_id to employee_id mapping.
     columns:
       - name: employee_id
+        description: This is a unique identifier for an employee
+
       - name: email
+        description: This is an employee's email
       - name: customer_id
+        description: "{{ doc('customer_id') }}"
         tests:
           - unique
           - not_null

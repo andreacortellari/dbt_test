@@ -1,5 +1,5 @@
 {% docs customer_id %}
-This is a unique identifier for the customer
+This is a unique identifier for a customer
 {% enddocs %}
 
 {% docs first_name %}

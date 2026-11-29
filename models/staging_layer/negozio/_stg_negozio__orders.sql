@@ -1,6 +1,6 @@
-select
-    id as order_id,
-    user_id as customer_id,
+SELECT
+    id AS order_id,
+    user_id AS customer_id,
     order_date,
     status
 FROM {{ source('negozio', 'orders') }}

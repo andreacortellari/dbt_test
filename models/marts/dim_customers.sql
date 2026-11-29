@@ -1,53 +1,68 @@
-with
-
-customers as (select * from {{ ref("_stg_negozio__customers") }}),
-
-fct_orders as (
-    select
+WITH
+customers AS (
+    SELECT
         customer_id,
-        SUM(payment_amount) as lifetime_value
-    from {{ ref('fct_orders') }}
-    group by 1
+        first_name,
+        last_name
+    FROM {{ ref("_stg_negozio__customers") }}
 ),
 
-employees as (
-    select * from {{ ref('employees') }}
+fct_orders AS (
+    SELECT
+        customer_id,
+        SUM(payment_amount) AS lifetime_value
+    FROM {{ ref('fct_orders') }}
+    GROUP BY customer_id
 ),
 
-customer_orders as (
+employees AS (
+    SELECT
+        employee_id,
+        customer_id
+    FROM {{ ref('employees') }}
+),
 
-    select
+customer_orders AS (
+
+    SELECT
         customer_id,
 
-        MIN(order_date) as first_order_date,
-        MAX(order_date) as most_recent_order_date,
-        COUNT(order_id) as number_of_orders
+        MIN(order_date) AS first_order_date,
+        MAX(order_date) AS most_recent_order_date,
+        COUNT(order_id) AS number_of_orders
 
-    from {{ ref('_stg_negozio__orders') }}
+    FROM {{ ref('_stg_negozio__orders') }}
 
-    group by 1
+    GROUP BY customer_id
 
 ),
 
-final as (
-
-    select
+final AS (
+    SELECT
         customers.customer_id,
         customers.first_name,
         customers.last_name,
         customer_orders.first_order_date,
         customer_orders.most_recent_order_date,
+        COALESCE(customer_orders.number_of_orders, 0) AS number_of_orders,
         fct_orders.lifetime_value,
-        employee_id,
-        COALESCE(customer_orders.number_of_orders, 0) as number_of_orders
-
-    from customers
-    left join
-        customer_orders
-        on customers.customer_id = customer_orders.customer_id
-    left join fct_orders using (customer_id)
-    left join employees using (customer_id)
+        employees.employee_id
+    FROM customers
+    LEFT JOIN customer_orders
+        ON customers.customer_id = customer_orders.customer_id
+    LEFT JOIN fct_orders
+        ON customers.customer_id = fct_orders.customer_id
+    LEFT JOIN employees
+        ON customers.customer_id = employees.customer_id
 )
 
-select *
-from final
+SELECT
+    customer_id,
+    first_name,
+    last_name,
+    first_order_date,
+    most_recent_order_date,
+    lifetime_value,
+    employee_id,
+    number_of_orders
+FROM final
